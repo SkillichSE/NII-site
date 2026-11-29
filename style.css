@@ -497,3 +497,7 @@ nav.hw-jump a{flex:1;justify-content:center;padding:12px 10px}}
 
 /* карточки: высота по пропорциям, а не по атрибуту height (иначе карточка ракеты вытягивалась вверх) */
 .rcard img{height:auto}
+
+/* hero video: full brightness, light scrim only for text legibility */
+.hero>video.hero-video{opacity:1}
+.hero::after{background:linear-gradient(180deg,#0006 0,#0000 22%,#0000 70%,#0008 100%)}
