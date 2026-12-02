@@ -503,17 +503,20 @@ nav.hw-jump a{flex:1;justify-content:center;padding:12px 10px}}
 .hero::after{background:linear-gradient(180deg,#0006 0,#0000 22%,#0000 70%,#0008 100%)}
 
 /* location chip next to logo */
-header>a.loc{display:flex;align-items:center;gap:10px;margin:0 auto 0 22px;min-width:0;font-family:'Unbounded',sans-serif;font-size:.6rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#fff;white-space:nowrap;border-bottom:1px solid transparent;padding:6px 0;transition:.2s}
-header>a.loc img{flex:none;display:block;width:24px;height:18px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px #fff3}
-@media (hover:hover){header>a.loc:hover{color:var(--y);border-color:var(--y)}}
-@media (max-width:1100px){header>a.loc{margin-left:14px;font-size:.52rem;letter-spacing:.1em;gap:8px}}
+header>a.loc{display:flex;align-items:center;gap:14px;margin:0 auto 0 26px;padding:4px 0 4px 26px;border-left:1px solid var(--line);min-width:0;font-family:'Unbounded',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#fff;white-space:nowrap;transition:color .2s}
+header>a.loc img{flex:none;display:block;width:40px;height:30px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #fff2}
+@media (hover:hover){header>a.loc:hover{color:var(--y)}}
+@media (max-width:1280px){header>a.loc{font-size:.62rem;letter-spacing:.14em;gap:11px;padding-left:20px;margin-left:20px}
+header>a.loc img{width:34px;height:25px}}
+@media (max-width:1100px){header>a.loc{font-size:.52rem;letter-spacing:.1em;gap:9px;padding-left:14px;margin-left:14px}
+header>a.loc img{width:30px;height:22px}}
 header nav>a.loc-m{display:none}
-@media (max-width:900px){header>a.loc{margin:0 8px 0 12px;font-size:.5rem;letter-spacing:.06em;gap:7px;white-space:normal;line-height:1.3;min-width:0}
-header>a.loc img{width:22px;height:16px}}
-@media (max-width:640px){header>a.loc{flex:none;margin:0 auto 0 10px}
+@media (max-width:900px){header>a.loc{margin:0 8px 0 12px;padding-left:12px;font-size:.5rem;letter-spacing:.06em;gap:8px;white-space:normal;line-height:1.3;min-width:0}
+header>a.loc img{width:30px;height:22px}}
+@media (max-width:640px){header>a.loc{flex:none;margin:0 auto 0 10px;padding:0;border:0}
 header>a.loc span{display:none}
-header>a.loc img{width:26px;height:19px}
+header>a.loc img{width:28px;height:21px}
 header nav>a.loc-m{display:flex;align-items:center;gap:14px;font-size:1rem;letter-spacing:.2em;padding:18px 0;border-bottom:1px solid var(--line)}
 header nav>a.loc-m img{flex:none;width:34px;height:26px;object-fit:cover;border-radius:2px}}
 @media (max-width:380px){header>a.loc{margin-left:6px}
-header>a.loc img{width:20px;height:15px}}
+header>a.loc img{width:24px;height:18px}}
