@@ -501,3 +501,10 @@ nav.hw-jump a{flex:1;justify-content:center;padding:12px 10px}}
 /* hero video: full brightness, light scrim only for text legibility */
 .hero>video.hero-video{opacity:1}
 .hero::after{background:linear-gradient(180deg,#0006 0,#0000 22%,#0000 70%,#0008 100%)}
+
+/* location chip in header nav */
+nav a.loc{display:inline-flex;align-items:center;gap:9px;font-size:.6rem;letter-spacing:.14em;white-space:nowrap}
+nav a.loc .kz{flex:none;display:block;width:26px;height:13px;box-shadow:0 0 0 1px #fff3}
+@media (max-width:1180px){header:not(.open) nav{gap:20px}}
+@media (max-width:900px){header nav>a.loc{display:flex;font-size:1rem;letter-spacing:.2em;gap:14px;white-space:normal}
+header nav>a.loc .kz{width:34px;height:17px}}
