@@ -495,7 +495,6 @@ nav.hw-jump a{flex:1;justify-content:center;padding:12px 10px}}
 .rk-quote::before{content:"";position:absolute;left:-6px;top:-1px;width:11px;height:11px;background:var(--y)}
 .rk-quote p{margin:0;font-family:'Unbounded',sans-serif;font-weight:300;font-size:clamp(1.2rem,2.8vw,2.1rem);line-height:1.45;letter-spacing:.01em;color:#fff}
 
-/* карточки: высота по пропорциям, а не по атрибуту height (иначе карточка ракеты вытягивалась вверх) */
 .rcard img{height:auto}
 
 /* hero video: full brightness, light scrim only for text legibility */
@@ -521,11 +520,6 @@ header nav>a.loc-m img{flex:none;width:34px;height:26px;object-fit:cover;border-
 @media (max-width:380px){header>a.loc{margin-left:6px}
 header>a.loc img{width:24px;height:18px}}
 
-/* ===== Luma wipe между страницами (cross-document View Transitions) =====
-   Новая страница «проявляется» через движущуюся маску-градиент слева направо,
-   старая слегка темнеет и приближается. Шапка остаётся на месте.
-   Работает в Chrome/Edge 126+, Safari 18.2+; в остальных браузерах — обычная
-   навигация с прежним fade-in. Отключается при prefers-reduced-motion. */
 html.vt body{animation:none}
 @media (prefers-reduced-motion:no-preference){
 @view-transition{navigation:auto}
@@ -541,3 +535,6 @@ animation-name:vt-wipe;
 }
 @keyframes vt-wipe{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes vt-out{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.04);filter:brightness(.3)}}
+
+/* kz flag: real ratio 1:2, no cropping */
+.loc img,.loc-m img{height:auto!important;aspect-ratio:2/1;object-fit:contain!important;image-rendering:auto}
