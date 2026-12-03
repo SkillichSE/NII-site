@@ -520,3 +520,24 @@ header nav>a.loc-m{display:flex;align-items:center;gap:14px;font-size:1rem;lette
 header nav>a.loc-m img{flex:none;width:34px;height:26px;object-fit:cover;border-radius:2px}}
 @media (max-width:380px){header>a.loc{margin-left:6px}
 header>a.loc img{width:24px;height:18px}}
+
+/* ===== Luma wipe между страницами (cross-document View Transitions) =====
+   Новая страница «проявляется» через движущуюся маску-градиент слева направо,
+   старая слегка темнеет и приближается. Шапка остаётся на месте.
+   Работает в Chrome/Edge 126+, Safari 18.2+; в остальных браузерах — обычная
+   навигация с прежним fade-in. Отключается при prefers-reduced-motion. */
+html.vt body{animation:none}
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+header{view-transition-name:site-header}
+::view-transition{background:#000}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.85s;animation-timing-function:cubic-bezier(.77,0,.18,1);animation-fill-mode:both;mix-blend-mode:normal}
+::view-transition-old(root){animation-name:vt-out}
+::view-transition-new(root){
+animation-name:vt-wipe;
+-webkit-mask-image:linear-gradient(100deg,#000 40%,transparent 60%);mask-image:linear-gradient(100deg,#000 40%,transparent 60%);
+-webkit-mask-size:400% 100%;mask-size:400% 100%;
+-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+}
+@keyframes vt-wipe{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes vt-out{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.04);filter:brightness(.3)}}
