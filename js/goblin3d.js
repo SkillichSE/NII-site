@@ -79,7 +79,8 @@ function init(el) {
   function resize() {
     const w = el.clientWidth, h = Math.round(el.clientHeight * 1.4); if (!w || !h) return;   // холст выше блока на 20% сверху и снизу
     R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    const half = Math.min(13 * Math.PI / 180, Math.atan(Math.tan(13 * Math.PI / 180) * cam.aspect));
+    const HA = 17 * Math.PI / 180;
+    const half = Math.min(HA, Math.atan(Math.tan(HA) * cam.aspect));
     D = R0 / Math.sin(half);
     if (ready) dir.copy(cam.position).sub(ctl.target).normalize();
     ctl.target.set(0, 0, 0); cam.position.copy(dir).multiplyScalar(D);
@@ -95,7 +96,7 @@ function init(el) {
     const bb = new THREE.Box3().setFromObject(obj), c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
     const w = new THREE.Group(); w.add(obj); obj.position.copy(c).negate();
     const s = 8 / Math.max(sz.x, sz.z); w.scale.setScalar(s);
-    scene.add(w); w.updateMatrixWorld(true); addDecals(obj); R0 = sz.length() * s / 2 * 0.92;   // сфера, в которую влезает самолёт при любом повороте
+    scene.add(w); w.updateMatrixWorld(true); addDecals(obj); R0 = sz.length() * s / 2 * 0.82;   // сфера, в которую влезает самолёт при любом повороте
     ready = true; resize();
   }, undefined, (e) => { console.error('goblin.obj', e); window.__rkFail && window.__rkFail(); });
 
