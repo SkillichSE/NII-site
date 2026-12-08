@@ -1,8 +1,9 @@
-/* Goblin: интерактивная 3D-модель самолёта (three.js). Вращение мышью/пальцем; без зума, страница скроллится свободно. */
+/* Щебень (Sheben): интерактивная 3D-модель самолёта (three.js). Вращение мышью/пальцем; без зума, страница скроллится свободно. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,7 +11,7 @@ const el = document.querySelector('.rk-view');
 if (el) { try { init(el); } catch (e) { console.error('goblin init', e); window.__rkFail && window.__rkFail(); } }
 
 function init(el) {
-  const ARIA = { ru: 'Интерактивная 3D-модель самолёта Goblin', en: 'Interactive 3D model of the Goblin aircraft', uk: 'Інтерактивна 3D-модель літака Goblin', kk: 'Goblin ұшағының интерактивті 3D моделі' };
+  const ARIA = { ru: 'Интерактивная 3D-модель самолёта Щебень', en: 'Interactive 3D model of the Sheben aircraft', uk: 'Інтерактивна 3D-модель літака Щебінь', kk: 'Щебень ұшағының интерактивті 3D моделі' };
   const setAria = () => el.setAttribute('aria-label', ARIA[document.documentElement.lang] || ARIA.en);
   setAria(); document.addEventListener('langchange', setAria);
 
@@ -29,12 +30,49 @@ function init(el) {
   ctl.addEventListener('start', () => { ctl.autoRotate = false; clearTimeout(idle); });
   let idle; ctl.addEventListener('end', () => { if (!reduce) idle = setTimeout(() => (ctl.autoRotate = true), 4000); });
 
-  const key = new THREE.DirectionalLight(0xfff1e0, 2.4); key.position.set(6, 10, 8); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x7fa6ff, 1.3); rim.position.set(-8, 4, -9); scene.add(rim);
+  const key = new THREE.DirectionalLight(0xfff1e0, 3.2); key.position.set(6, 10, 8); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xd0d6e2, 1.8); rim.position.set(-8, 4, -9); scene.add(rim);
 
   const std = (c, r, m) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, side: THREE.DoubleSide });
-  const mats = { body: std(0xf4f5f7, 0.35, 0.05), canopy: std(0x2a2d33, 0.25, 0.3), mount: std(0x9aa0aa, 0.4, 0.8), tail: std(0xf4f5f7, 0.4, 0.05) };
+  // серо-чёрный матовый: высокая шероховатость, почти без металла и без бликов
+  const mats = { body: std(0x34363a, 0.92, 0.04), canopy: std(0x17181b, 0.6, 0.1), mount: std(0x55595f, 0.7, 0.4), tail: std(0x34363a, 0.92, 0.04) };
   const pick = (n) => /canopy/.test(n) ? 'canopy' : /gps|16_16|hatch/.test(n) ? 'mount' : /vertical|elevator|tip/.test(n) ? 'tail' : 'body';
+
+  // Логотипы на верхней поверхности крыльев (всё лежит в Vercel Blob).
+  // Вид сверху, нос вверху: слева (+X, левое крыло) — НИИ, справа (-X, правое крыло) — Щебень.
+  const BLOB = 'https://iu2f0tisnnlzwr3w.public.blob.vercel-storage.com';
+  const DECALS = [
+    { url: BLOB + '/img/logo-latin.png', wing: /^wing_l/, x: 112, z: -112 },
+    { url: BLOB + '/img/Sheben/sheben-logo.png', wing: /^wing_r/, x: -112, z: -112 },
+  ];
+  const BOX_W = 110, BOX_H = 64;            // макс. размер логотипа в мм-единицах модели (размах x хорда)
+  const texLoader = new THREE.TextureLoader(); texLoader.setCrossOrigin('anonymous');
+  function addDecals(obj) {
+    obj.updateMatrixWorld(true);
+    const wings = []; obj.traverse((m) => { if (m.isMesh && /^wing_[lr]($|_)/.test(m.name.toLowerCase())) wings.push(m); });
+    const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
+    DECALS.forEach((d) => {
+      const targets = wings.filter((m) => d.wing.test(m.name.toLowerCase()));
+      if (!targets.length) return;
+      texLoader.load(d.url, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = R.capabilities.getMaxAnisotropy();
+        const img = tex.image, asp = img.width / img.height;
+        let w = BOX_W, h = w / asp; if (h > BOX_H) { h = BOX_H; w = h * asp; }
+        // верхняя точка крыла под центром логотипа (в мировых координатах)
+        const top = obj.localToWorld(new THREE.Vector3(d.x, 60, d.z));
+        ray.set(top, down.clone().transformDirection(obj.matrixWorld));
+        const hit = ray.intersectObjects(targets, false)[0];
+        if (!hit) { console.warn('decal: нет попадания', d.url); return; }
+        const sc = obj.matrixWorld.getMaxScaleOnAxis();
+        // проектор: X = вправо по логотипу (мир -X), Y = «вверх» логотипа (нос, +Z), Z = нормаль вверх (+Y)
+        const rot = new THREE.Matrix4().makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0));
+        const eul = new THREE.Euler().setFromRotationMatrix(rot);
+        const geo = new DecalGeometry(hit.object, hit.point, eul, new THREE.Vector3(w * sc, h * sc, 9 * sc));
+        const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.85, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+        const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = 2; scene.add(mesh);
+      }, undefined, (e) => console.warn('decal texture', d.url, e));
+    });
+  }
 
   let D = 10, ready = false, R0 = 4;
   const dir = new THREE.Vector3(0.75, 0.42, 0.9).normalize();
@@ -48,7 +86,7 @@ function init(el) {
   }
   resize(); new ResizeObserver(resize).observe(el);
 
-  new OBJLoader().load('models/goblin.obj?v=1', (obj) => {
+  new OBJLoader().load('models/goblin.obj?v=2', (obj) => {
     obj.traverse((m) => {
       if (!m.isMesh) return;
       m.geometry.deleteAttribute('normal'); m.geometry.deleteAttribute('uv');
@@ -57,7 +95,7 @@ function init(el) {
     const bb = new THREE.Box3().setFromObject(obj), c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
     const w = new THREE.Group(); w.add(obj); obj.position.copy(c).negate();
     const s = 8 / Math.max(sz.x, sz.z); w.scale.setScalar(s);
-    scene.add(w); R0 = sz.length() * s / 2 * 0.92;   // сфера, в которую влезает самолёт при любом повороте
+    scene.add(w); w.updateMatrixWorld(true); addDecals(obj); R0 = sz.length() * s / 2 * 0.92;   // сфера, в которую влезает самолёт при любом повороте
     ready = true; resize();
   }, undefined, (e) => { console.error('goblin.obj', e); window.__rkFail && window.__rkFail(); });
 
