@@ -538,3 +538,9 @@ animation-name:vt-wipe;
 
 /* kz flag: real ratio 1:2, no cropping */
 .loc img,.loc-m img{height:auto!important;aspect-ratio:2/1;object-fit:contain!important;image-rendering:auto}
+/* home: news use the full screen width (no frame, no 1500px cap, tighter vertical padding) */
+.news-sec{padding:48px 0 72px}
+.news-sec .wrap{max-width:none;padding:0 clamp(12px,2.5vw,56px)}
+.news-sec .newsbox{border:0;background:none;padding:0}
+.news-sec .newsbox .nb-body{margin-top:18px}
+@media (max-width:640px){.news-sec{padding:32px 0 48px}.news-sec .wrap{padding:0 10px}}
