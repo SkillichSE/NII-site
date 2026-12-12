@@ -1,1 +1,13 @@
-{ "cleanUrls": false, "headers": [ { "source": "/admin.html", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" } ] } ] }
+{
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/goblin.html", "destination": "/sheben.html", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/admin.html", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" } ] },
+    { "source": "/models/(.*).obj", "headers": [
+      { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+      { "key": "Cache-Control", "value": "public, max-age=86400" }
+    ] }
+  ]
+}
