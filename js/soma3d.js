@@ -67,7 +67,7 @@ function init(el) {
     const bb = new THREE.Box3().setFromObject(obj), c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
     w = new THREE.Group(); w.add(obj); obj.position.copy(c).negate();
     const s = 8 / Math.max(sz.x, sz.z); w.scale.setScalar(s);
-    scene.add(w); R0 = 4.6;
+    scene.add(w); R0 = 5.1;
     ready = true; resize();
   }, undefined, (e) => console.error('soma.obj', e));
 
