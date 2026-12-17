@@ -47,7 +47,7 @@ function init(el) {
   }
   resize(); new ResizeObserver(resize).observe(el);
 
-  new OBJLoader().load('models/soma.obj?v=1', (obj) => {
+  new OBJLoader().load('models/soma.obj?v=2', (obj) => {
     const spins = [];
     obj.traverse((m) => { if (!m.isMesh) return; m.material = mat(m.material.name || 'mc6ccd5_m'); if (/^spin/.test(m.name)) spins.push(m); });
     // вращающаяся часть: планка + ступица вокруг оси мотора (x=12, y=40 в координатах модели, мм)
@@ -55,18 +55,19 @@ function init(el) {
     spins.forEach((m) => spinG.attach(m));
     disc = new THREE.Mesh(new THREE.CircleGeometry(140, 72).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xdfe8ff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
     disc.renderOrder = 3; spinG.add(disc);
-    // логотип Soma на зелёной крышке (Vercel Blob)
+    const back = new THREE.Mesh(new THREE.BoxGeometry(3, 60, 238), mat('m9aa2ad_m'));
+    back.position.set(-148.5, 40, 0); obj.add(back);
     const tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
     tl.load('https://iu2f0tisnnlzwr3w.public.blob.vercel-storage.com/img/soma/photo.webp', (t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy();
-      const lg = new THREE.Mesh(new THREE.PlaneGeometry(92, 92 * t.image.height / t.image.width),
+      const lg = new THREE.Mesh(new THREE.PlaneGeometry(170, 170 * t.image.height / t.image.width).rotateX(-Math.PI / 2).rotateY(Math.PI / 2),
         new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
-      lg.rotation.x = -Math.PI / 2; lg.position.set(-80, 70.7, 0); obj.add(lg);
+      lg.position.set(-75, 70.7, 0); obj.add(lg);
     }, undefined, (e) => console.warn('soma logo', e));
     const bb = new THREE.Box3().setFromObject(obj), c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
     w = new THREE.Group(); w.add(obj); obj.position.copy(c).negate();
     const s = 8 / Math.max(sz.x, sz.z); w.scale.setScalar(s);
-    scene.add(w); R0 = sz.length() * s / 2 * 0.82;
+    scene.add(w); R0 = sz.length() * s / 2 * 1.15;
     ready = true; resize();
   }, undefined, (e) => console.error('soma.obj', e));
 
