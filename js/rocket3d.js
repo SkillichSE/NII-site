@@ -26,7 +26,7 @@ function init(el) {
   ctl.autoRotate = !reduce; ctl.autoRotateSpeed = 0.8;
   ctl.minPolarAngle = 0.55; ctl.maxPolarAngle = 2.5;
   R.domElement.style.touchAction = 'pan-y';          // вертикальный свайп скроллит страницу
-  let curD = 0, idle, dir = new THREE.Vector3(0.2, 0.12, 0.97).normalize();
+  let curD = 0, fixD = 14, idle, dir = new THREE.Vector3(0.2, 0.12, 0.97).normalize();
   ctl.addEventListener('start', () => { ctl.autoRotate = false; clearTimeout(idle); });
   ctl.addEventListener('end', () => { if (!reduce) idle = setTimeout(() => (ctl.autoRotate = true), 4000); });
 
@@ -162,10 +162,10 @@ void main(){
   function resize() {
     const w = el.clientWidth, h = Math.round(el.clientHeight * 1.4); if (!w || !h) return;   // холст выше блока на 20% сверху и снизу
     R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    const half = Math.min(13 * Math.PI / 180, Math.atan(Math.tan(13 * Math.PI / 180) * cam.aspect));
-    const D = 7.6 / Math.sin(half);              // вся сфера (ракета + факел) влезает при любом повороте
+    const half = Math.min(17 * Math.PI / 180, Math.atan(Math.tan(17 * Math.PI / 180) * cam.aspect));
+    const D = fixD = 4.07 / Math.sin(half);              // вся сфера (ракета + факел) влезает при любом повороте
     if (cam.position.lengthSq() > 0.01 && ctl.target.lengthSq() > 0) dir.copy(cam.position).sub(ctl.target).normalize();
-    ctl.target.set(-2.1, 0, 0); cam.position.copy(ctl.target).addScaledVector(dir, D); curD = 0;
+    ctl.target.set(-1.7, 0, 0); cam.position.copy(ctl.target).addScaledVector(dir, D); curD = 0;
   }
   resize();
   new ResizeObserver(resize).observe(el);
@@ -188,7 +188,7 @@ void main(){
       const q = p.clone().sub(ctl.target), d = q.dot(vT);
       need = Math.max(need, d + 1.06 * Math.max(Math.abs(q.dot(vR)) / th, Math.abs(q.dot(vU)) / tv));
     }
-    curD = curD ? curD + (need - curD) * Math.min(dt * 5, 1) : need;
+    curD = fixD;   // единый масштаб как у Щебня
     cam.position.copy(ctl.target).addScaledVector(vT, curD);
   }
 
@@ -250,7 +250,7 @@ void main(){
     obj.traverse((m) => { if (!m.isMesh) return; m.geometry.computeBoundingBox(); ball.union(m.geometry.boundingBox); if (m.userData.k !== 'fin') bb.union(m.geometry.boundingBox); });
     const len = ball.max.z - ball.min.z;
     obj.position.set(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, -(ball.min.z + len / 2));
-    w.rotation.y = Math.PI / 2; w.scale.setScalar(10 / len);
+    w.rotation.y = Math.PI / 2; w.scale.setScalar(8 / len);
     rocket.add(w); rocket.updateMatrixWorld(true);
     try { addLogo(); } catch (e) { console.error('rocket logo', e); }
     tailX = new THREE.Box3().setFromObject(rocket).min.x;
