@@ -545,4 +545,4 @@ animation-name:vt-wipe;
 .news-sec .newsbox .nb-body{margin-top:18px}
 @media (max-width:640px){.news-sec{padding:32px 0 48px}.news-sec .wrap{padding:0 10px}}
 
-.soma-3d{position:relative;height:72svh;min-height:420px;margin-top:28px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 80%,#14301d 0,#000 70%);overflow:hidden}.soma-3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.soma-btns{margin-bottom:40px}.soma-btns .btn.on{background:var(--y);border-color:var(--y);color:#000}
+.bot-hero.rk .bot-title h1 img.soma{width:auto;max-width:min(420px,70vw);max-height:none;height:auto}.soma-btns{position:relative;z-index:5;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 4vw}.soma-btns .rk-cut{margin:14px 0 0}
