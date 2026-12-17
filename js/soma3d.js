@@ -47,13 +47,13 @@ function init(el) {
   }
   resize(); new ResizeObserver(resize).observe(el);
 
-  new OBJLoader().load('models/soma.obj?v=3', (obj) => {
+  new OBJLoader().load('models/soma.obj?v=4', (obj) => {
     const spins = [];
-    obj.traverse((m) => { if (!m.isMesh) return; m.material = mat(m.material.name || 'mc6ccd5_m'); if (/^spin/.test(m.name)) spins.push(m); });
+    obj.traverse((m) => { if (!m.isMesh) return; if (!m.geometry.attributes.normal) m.geometry.computeVertexNormals(); m.material = mat(m.material.name || 'mc6ccd5_m'); if (/^spin/.test(m.name)) spins.push(m); });
     // вращающаяся часть: планка + ступица вокруг оси мотора (x=12, y=40 в координатах модели, мм)
     spinG = new THREE.Group(); spinG.position.set(12, 40, 0); obj.add(spinG); obj.updateMatrixWorld(true);
     spins.forEach((m) => spinG.attach(m));
-    disc = new THREE.Mesh(new THREE.CircleGeometry(140, 72).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xdfe8ff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+    disc = new THREE.Mesh(new THREE.CircleGeometry(127, 72).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xdfe8ff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
     disc.renderOrder = 3; spinG.add(disc);
     const back = new THREE.Mesh(new THREE.BoxGeometry(3, 60, 238), mat('m9aa2ad_m'));
     back.position.set(-148.5, 40, 0); obj.add(back);
