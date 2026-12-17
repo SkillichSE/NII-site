@@ -47,7 +47,7 @@ function init(el) {
   }
   resize(); new ResizeObserver(resize).observe(el);
 
-  new OBJLoader().load('models/soma.obj?v=2', (obj) => {
+  new OBJLoader().load('models/soma.obj?v=3', (obj) => {
     const spins = [];
     obj.traverse((m) => { if (!m.isMesh) return; m.material = mat(m.material.name || 'mc6ccd5_m'); if (/^spin/.test(m.name)) spins.push(m); });
     // вращающаяся часть: планка + ступица вокруг оси мотора (x=12, y=40 в координатах модели, мм)
@@ -60,9 +60,9 @@ function init(el) {
     const tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
     tl.load('https://iu2f0tisnnlzwr3w.public.blob.vercel-storage.com/img/soma/photo.webp', (t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy();
-      const lg = new THREE.Mesh(new THREE.PlaneGeometry(170, 170 * t.image.height / t.image.width).rotateX(-Math.PI / 2).rotateY(Math.PI / 2),
+      const lg = new THREE.Mesh(new THREE.PlaneGeometry(154, 154 * t.image.height / t.image.width).rotateY(-Math.PI / 2),
         new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
-      lg.position.set(-75, 70.7, 0); obj.add(lg);
+      lg.position.set(-150.4, 40, 0); obj.add(lg);
     }, undefined, (e) => console.warn('soma logo', e));
     const bb = new THREE.Box3().setFromObject(obj), c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
     w = new THREE.Group(); w.add(obj); obj.position.copy(c).negate();
