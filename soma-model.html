@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Боевой робот 3 кг — 3D-модель</title>
+<meta name="claude:search" content="Интерактивная 3D-модель боевого робота весом 3 кг с горизонтальным спиннером: корпус из двух алюминиевых пластин, стальная планка, колёса, аккумулятор. Можно вращать камеру, разнести узлы, раскрутить планку и посмотреть массу и смету. Тёмная студийная сцена; похоже на CAD-презентацию для инвесторов.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#f1f3f8;--bg2:#c9d1de;--ink:#12161c;--mut:#5b6573;--card:rgba(255,255,255,.82);--line:rgba(18,22,28,.13);--acc:#ff6a1a;--chip:rgba(255,255,255,.9);--bar:#12161c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#252b37;--bg2:#0c0f14;--ink:#eef1f6;--mut:#9aa4b4;--card:rgba(22,26,34,.84);--line:rgba(255,255,255,.12);--chip:rgba(30,35,45,.9);--bar:#eef1f6}}
+:root[data-theme="dark"]{--bg1:#252b37;--bg2:#0c0f14;--ink:#eef1f6;--mut:#9aa4b4;--card:rgba(22,26,34,.84);--line:rgba(255,255,255,.12);--chip:rgba(30,35,45,.9);--bar:#eef1f6}
+html,body{height:100%;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg2);overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg1);z-index:10}
+#app{display:grid;grid-template-columns:1fr 390px;height:100%}
+#stage{position:relative;background:radial-gradient(ellipse at 50% 35%,var(--bg1),var(--bg2));min-height:0;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+#ttl{position:absolute;left:20px;top:16px;pointer-events:none}
+#ttl b{font-size:19px;letter-spacing:.2px}#ttl span{display:block;color:var(--mut);font-size:12px}
+#ctl{position:absolute;left:0;right:0;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 12px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;cursor:pointer;backdrop-filter:blur(8px)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sl{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:5px 13px;font-size:12.5px;backdrop-filter:blur(8px)}
+.sl input{width:110px;accent-color:var(--acc)}
+#lbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:11.5px}
+.lb i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(255,106,26,.28)}
+.lb span{position:absolute;left:12px;top:-11px;padding:3px 8px;border-radius:7px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px)}
+#side{background:var(--card);border-left:1px solid var(--line);overflow:auto;padding:18px 18px 24px;backdrop-filter:blur(10px)}
+#side h1{font-size:17px;margin:0 0 2px}#side p.s{margin:0 0 14px;color:var(--mut);font-size:12.5px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs button{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.st b{display:block;font-size:20px;line-height:1.15}.st span{color:var(--mut);font-size:11.5px}
+.row{margin:0 0 9px}.row .h{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px}
+.row .h em{font-style:normal;color:var(--mut)}
+.bar{height:8px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:5px}.bar i.l{background:rgba(255,106,26,.38)}
+.note{color:var(--mut);font-size:11.5px;margin-top:12px}
+.tot{border-top:1px solid var(--line);padding-top:10px;margin-top:6px;display:flex;justify-content:space-between;font-weight:600}
+.sec{display:none}.sec.on{display:block}
+.mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--bar)}
+@media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:58% 42%}#side{border-left:0;border-top:1px solid var(--line)}#ttl b{font-size:16px}.sl input{width:80px}}
+html.emb #app{grid-template-columns:1fr;grid-template-rows:1fr}html.emb #side,html.emb #ttl,html.emb #ctl{display:none}</style></head><body>
+<div id="app">
+<div id="stage"><div id="ttl"><b>Боевой робот 3 кг · горизонтальный спиннер</b><span>Интерактивная 3D-модель по техническому отчёту</span></div><div id="lbs"></div>
+<div id="ctl">
+<button class="chip" data-t="explode">Разнесённый вид</button>
+<button class="chip" data-t="flip">Перевернуть</button>
+<button class="chip" data-t="zone">Зона планки</button>
+<button class="chip" data-t="drive">Демо-заезд</button>
+<button class="chip on" data-t="labels">Подписи</button>
+<label class="sl">Планка <input id="rpm" type="range" min="0" max="8000" step="100" value="0"><b id="rpmv" style="min-width:52px;text-align:right">0</b></label>
+<button class="chip" data-v="iso">3/4</button><button class="chip" data-v="top">Сверху</button><button class="chip" data-v="front">Спереди</button><button class="chip" data-v="side">Сбоку</button>
+</div></div>
+<aside id="side">
+<h1>Технические данные</h1><p class="s">Все значения — из отчёта; модель в масштабе 1:1 (мм).</p>
+<div class="tabs"><button class="chip on" data-s="a">Характеристики</button><button class="chip" data-s="b">Масса</button><button class="chip" data-s="c">Смета</button></div>
+<div class="sec on" id="sa"><div class="grid">
+<div class="st"><b>2,9 кг</b><span>масса при лимите 3,0 кг</span></div>
+<div class="st"><b>0,9 кДж</b><span>энергия планки при 8000 об/мин</span></div>
+<div class="st"><b>117 м/с</b><span>скорость конца планки</span></div>
+<div class="st"><b>3 м/с</b><span>скорость движения</span></div>
+<div class="st"><b>26 Н</b><span>сила толкания (по сцеплению)</span></div>
+<div class="st"><b>3 × 3 мин</b><span>боя на одном заряде 4S 4000 мА·ч</span></div>
+<div class="st"><b>300 мм</b><span>предельный габарит по осям</span></div>
+<div class="st"><b>2 канала</b><span>инверсия: бой в любом положении</span></div></div>
+<p class="note">Планка 0,4 кг (сталь 4–5 мм, 280 мм), мотор outrunner KV 600–650 + ESC 80 А, привод 2×775/795 с редуктором ≈13:1, колёса Ø80 мм, управление FlySky FS-i6X (OpenI6X) / FS-iA6B, 2,4 ГГц.</p></div>
+<div class="sec" id="sb"></div><div class="sec" id="sc"></div>
+</aside></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+if(/emb/.test(location.search)){document.documentElement.classList.add('emb');document.documentElement.dataset.theme='dark'}
+const T=THREE,$=s=>document.querySelector(s),PI=Math.PI;
+/* ---------- panel data ---------- */
+const mass=[["Планка",.40],["Мотор и ESC оружия",.30],["Моторы-редукторы и колёса",.55],["Аккумулятор 4S 4000 мА·ч",.45],["Алюминиевые пластины",.55],["Клин и стальные детали",.20],["Боковые карманы",.15],["Крепёж, провода, UBEC, приёмник",.30]];
+$('#sb').innerHTML=mass.map(m=>`<div class="row"><div class="h"><span>${m[0]}</span><em>${m[1].toFixed(2).replace('.',',')} кг</em></div><div class="bar"><i style="left:0;width:${m[1]/.55*100}%"></i></div></div>`).join('')+`<div class="tot"><span>Итого</span><span>2,90 кг</span></div><p class="note">Запас до лимита 3,0 кг — 0,1 кг. Значения будут уточнены по CAD-модели.</p>`;
+const cost=[["Радиоаппаратура",20,24],["Электрика и силовая часть",64,93],["Механика",18,35]];
+$('#sc').innerHTML=cost.map(c=>`<div class="row"><div class="h"><span>${c[0]}</span><em>${c[1]}–${c[2]} тыс. ₸</em></div><div class="bar"><i style="left:0;width:${c[1]/93*100}%"></i><i class="l" style="left:${c[1]/93*100}%;width:${(c[2]-c[1])/93*100}%"></i></div></div>`).join('')+`<div class="row" style="margin-top:14px"><div class="h"><span><b>Всего</b></span><em>≈ 102–152 тыс. ₸</em></div><div class="bar"><i style="left:0;width:${102/170*100}%"></i><i class="l" style="left:${102/170*100}%;width:${50/170*100}%"></i><span class="mk" style="left:${150/170*100}%"></span></div><div class="h" style="margin-top:4px"><em>Метка — целевой бюджет 150 000 ₸</em></div></div><p class="note">Комплект FlySky — по данным заказчика; остальные позиции оценочные (≈500 ₸ за 1 USD) и уточняются при закупке.</p>`;
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s'+b.dataset.s))});
+/* ---------- renderer ---------- */
+const stage=$('#stage'),R=new T.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.outputEncoding=T.sRGBEncoding;
+stage.insertBefore(R.domElement,stage.firstChild);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,10,6000);cam.position.set(470,250,430);
+const ctr=new T.OrbitControls(cam,R.domElement);ctr.target.set(0,35,0);ctr.enableDamping=true;ctr.maxPolarAngle=PI*.495;ctr.minDistance=250;ctr.maxDistance=1400;ctr.autoRotate=true;ctr.autoRotateSpeed=.8;
+let goal=null;ctr.addEventListener('start',()=>{goal=null;ctr.autoRotate=false});
+/* studio environment */
+const pm=new T.PMREMGenerator(R),es=new T.Scene();
+es.add(new T.Mesh(new T.SphereGeometry(100,32,16),new T.MeshBasicMaterial({color:0x2b3242,side:T.BackSide})));
+const sb=(w,h,p,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(1,1,1).multiplyScalar(i),side:T.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);es.add(m)};
+sb(90,60,[0,85,0],7);sb(40,70,[85,25,35],9);sb(40,70,[-85,20,-45],5);sb(60,25,[0,5,-90],4);sb(120,120,[0,-70,0],1.2);
+scene.environment=pm.fromScene(es,.03).texture;
+const sun=new T.DirectionalLight(0xffffff,.9);sun.position.set(220,520,160);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc_=sun.shadow.camera;sc_.left=sc_.bottom=-380;sc_.right=sc_.top=380;sc_.far=1500;sun.shadow.bias=-.0004;scene.add(sun,new T.HemisphereLight(0xffffff,0x404a5c,.35));
+const floor=new T.Mesh(new T.PlaneGeometry(4000,4000),new T.ShadowMaterial({opacity:.3}));floor.rotation.x=-PI/2;floor.receiveShadow=true;scene.add(floor);
+const grid=new T.GridHelper(1600,40,0x8a93a3,0x8a93a3);grid.material.transparent=true;grid.material.opacity=.14;grid.position.y=.2;scene.add(grid);
+/* ---------- materials & helpers ---------- */
+const M=(c,m,r,o)=>new T.MeshStandardMaterial(Object.assign({color:c,metalness:m,roughness:r},o||{}));
+const alu=M(0xc6ccd5,1,.33),alu2=M(0x8f98a4,1,.42),steel=M(0x8b929b,1,.27),dsteel=M(0x4a515b,1,.35),petg=M(0xff6a1a,0,.48),rubber=M(0x101113,0,.93),red=M(0xd1222c,.85,.3),blue=M(0x1c4fd8,0,.5),gold=M(0xe0a93a,.9,.3),blk=M(0x1a1d23,.5,.45),white=M(0xe8e8e8,0,.6),redp=M(0xc8141c,0,.5);
+const barM=M(0x9aa2ad,1,.24,{transparent:true});
+const root=new T.Group();root.position.y=40;scene.add(root);const flip=new T.Group();root.add(flip);
+const parts=[];const P=ex=>{const g=new T.Group();g.userData.ex=new T.Vector3(...ex);flip.add(g);parts.push(g);return g};
+const mesh=(g,m)=>{const x=new T.Mesh(g,m);x.castShadow=x.receiveShadow=true;return x};
+function cyl(p,r,h,m,x,y,z,ax,seg){const o=mesh(new T.CylinderGeometry(r,r,h,seg||40),m);if(ax==='z')o.rotation.x=PI/2;if(ax==='x')o.rotation.z=PI/2;o.position.set(x,y,z);p.add(o);return o}
+function box(p,w,h,d,m,x,y,z){const o=mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o}
+function rs(Pt,r){const s=new T.Shape(),n=Pt.length;for(let i=0;i<n;i++){const a=Pt[(i+n-1)%n],b=Pt[i],c=Pt[(i+1)%n];const u=[a[0]-b[0],a[1]-b[1]],v=[c[0]-b[0],c[1]-b[1]],lu=Math.hypot(...u),lv=Math.hypot(...v);const p1=[b[0]+u[0]/lu*r,b[1]+u[1]/lu*r],p2=[b[0]+v[0]/lv*r,b[1]+v[1]/lv*r];i?s.lineTo(...p1):s.moveTo(...p1);s.quadraticCurveTo(b[0],b[1],p2[0],p2[1])}s.closePath();return s}
+const hole=(s,x,y,r)=>{const p=new T.Path();p.absarc(x,y,r,0,PI*2,true);s.holes.push(p)};
+function rbox(p,w,h,d,r,m,x,y,z){const g=new T.ExtrudeGeometry(rs([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]],r),{depth:h,bevelEnabled:true,bevelSize:.6,bevelThickness:.6,bevelSegments:2,curveSegments:8});g.rotateX(-PI/2);g.translate(0,-h/2,0);const o=mesh(g,m);o.position.set(x,y,z);p.add(o);return o}
+function bolts(g,pts,y){const im=new T.InstancedMesh(new T.CylinderGeometry(2.6,2.6,.9,14),dsteel,pts.length),d=new T.Object3D();pts.forEach((q,i)=>{d.position.set(q[0],y,q[1]);d.updateMatrix();im.setMatrixAt(i,d.matrix)});im.castShadow=true;g.add(im)}
+const HX=12; /* hub x */
+/* ---------- plates ---------- */
+function plateGeo(solid){const s=rs([[-150,-119],[-18,-119],[60,-97],[60,97],[-18,119],[-150,119]],12);
+ if(!solid){hole(s,HX,0,13);for(let k=0;k<6;k++){const a=PI/6+k*PI/3;hole(s,HX+44*Math.cos(a),44*Math.sin(a),9)}
+ [-122,-92,-62].forEach(x=>[-85,-45,0,45,85].forEach(z=>{if(!(x===-62&&Math.abs(z)===85))hole(s,x,z,10)}))}
+ const g=new T.ExtrudeGeometry(s,{depth:2.5,bevelEnabled:true,bevelSize:.5,bevelThickness:.4,bevelSegments:2,curveSegments:20});g.rotateX(-PI/2);return g}
+const pg=plateGeo(),pgS=plateGeo(true),green=M(0x14a44d,.25,.38),bp=[[-140,-108],[-140,108],[-105,-110],[-105,110],[-62,-110],[-62,110],[-12,-108],[-12,108],[42,-86],[42,86],[-140,0],[48,-60],[48,60]];
+const top=P([0,70,0]);const tp=mesh(pgS,green);tp.position.y=27.5;top.add(tp);bolts(top,bp,30.1);
+cyl(top,13.5,3,blk,HX,31.5,0);cyl(top,8,4,alu2,HX,33.5,0);
+cyl(top,7,3,blk,-128,31.5,32);cyl(top,5.2,7,red,-128,36,32);cyl(top,6,1.5,alu2,-128,33.2,32);
+new T.TextureLoader().setCrossOrigin('anonymous').load('https://iu2f0tisnnlzwr3w.public.blob.vercel-storage.com/img/soma/photo.webp',t=>{t.encoding=T.sRGBEncoding;t.anisotropy=8;const lg=new T.Mesh(new T.PlaneGeometry(92,92*549/1411),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));lg.rotation.x=-PI/2;lg.position.set(-80,30.7,0);top.add(lg)});
+const bot=P([0,-70,0]);const bp_=mesh(pg,alu);bp_.position.y=-30;bot.add(bp_);bolts(bot,bp,-30.1);
+const sto=P([0,0,0]);[[-141,45],[-141,-45],[-141,105],[-141,-105]].forEach(q=>{cyl(sto,5,55,alu2,q[0],0,q[1],'y',6);cyl(sto,3,60.5,dsteel,q[0],0,q[1],'y',12)});
+/* ---------- wedges ---------- */
+function wedge(sg){const s=rs([[0,-97],[60,-72],[60,72],[0,97]],4),g=new T.ExtrudeGeometry(s,{depth:1.5,bevelEnabled:false});g.rotateX(-PI/2);const o=mesh(g,M(0x5b636e,1,.36));o.position.set(60,29*sg,0);o.rotation.z=-sg*.17;return o}
+const wt=P([60,90,0]);wt.add(wedge(1));const wb=P([60,-90,0]);wb.add(wedge(-1));
+/* ---------- spinner ---------- */
+const sp=P([0,50,0]);const spin=new T.Group();spin.position.set(HX,0,0);sp.add(spin);
+const bs=new T.Shape();[[-140,-8],[-132,-18],[-40,-18],[-20,-22],[20,-22],[40,-18],[132,-18],[140,-8],[140,8],[132,18],[40,18],[20,22],[-20,22],[-40,18],[-132,18],[-140,8]].forEach((q,i)=>i?bs.lineTo(...q):bs.moveTo(...q));bs.closePath();
+hole(bs,0,0,8);[-90,90].forEach(x=>hole(bs,x,0,7.5));[-62,62].forEach(x=>hole(bs,x,0,4.5));
+const bg=new T.ExtrudeGeometry(bs,{depth:5,bevelEnabled:true,bevelSize:.7,bevelThickness:.5,bevelSegments:2});bg.rotateX(-PI/2);bg.translate(0,-2.5,0);
+const bar=mesh(bg,barM);spin.add(bar);
+cyl(spin,15,3,alu2,0,-4,0);cyl(spin,15,3,alu2,0,4,0);cyl(spin,8,5,alu,0,9,0,'y',6);cyl(spin,4,31,steel,0,12,0);
+for(let k=0;k<4;k++){const a=k*PI/2+PI/4;cyl(spin,1.6,8,dsteel,12*Math.cos(a),0,12*Math.sin(a),'y',8)}
+const dc=document.createElement('canvas');dc.width=dc.height=256;const cx=dc.getContext('2d'),gr=cx.createRadialGradient(128,128,10,128,128,126);gr.addColorStop(0,'rgba(200,215,235,0)');gr.addColorStop(.35,'rgba(200,215,235,.18)');gr.addColorStop(.9,'rgba(235,242,255,.7)');gr.addColorStop(1,'rgba(235,242,255,0)');cx.fillStyle=gr;cx.fillRect(0,0,256,256);
+const blur=new T.Mesh(new T.CircleGeometry(141,72),new T.MeshBasicMaterial({map:new T.CanvasTexture(dc),transparent:true,opacity:0,depthWrite:false}));blur.rotation.x=-PI/2;blur.position.set(HX,0,0);sp.add(blur);
+const zone=new T.Group();zone.position.set(HX,0,0);zone.visible=false;
+const zd=new T.Mesh(new T.CircleGeometry(140,72),new T.MeshBasicMaterial({color:0xff3b30,transparent:true,opacity:.16,side:T.DoubleSide,depthWrite:false}));zd.rotation.x=-PI/2;zone.add(zd);
+const zr=new T.LineLoop(new T.BufferGeometry().setFromPoints(Array.from({length:97},(_,i)=>new T.Vector3(140*Math.cos(i/96*PI*2),0,140*Math.sin(i/96*PI*2)))),new T.LineBasicMaterial({color:0xff3b30}));zone.add(zr);flip.add(zone);
+/* ---------- weapon motor ---------- */
+const wm=P([0,-60,0]);cyl(wm,29,3,alu2,HX,-26,0);cyl(wm,19,2,blk,HX,-24,0);cyl(wm,25,19,red,HX,-14,0);cyl(wm,25.6,1.5,blk,HX,-8,0);cyl(wm,25.6,1.5,blk,HX,-19,0);cyl(wm,12,1,blk,HX,-4.2,0);
+for(let k=0;k<4;k++){const a=k*PI/2;cyl(wm,1.6,3,dsteel,HX+23*Math.cos(a),-27.5,23*Math.sin(a),'y',8)}
+/* ---------- battery & electronics ---------- */
+const bat=P([0,-95,0]);rbox(bat,43,24,140,3,blue,-113,-15.5,0);box(bat,30,.4,100,white,-113,-3.2,0);box(bat,10,8,16,gold,-113,-15.5,76);box(bat,8,4,8,blk,-100,-6,-70);
+const el=P([0,52,0]);rbox(el,70,14,34,2.5,blk,-92,11,0);box(el,50,.4,18,redp,-92,18.3,0);
+rbox(el,50,14,30,2.5,blk,-48,11,-58);box(el,30,.4,14,gold,-48,18.3,-58);
+rbox(el,47,15,26,2,M(0x2a2f38,.1,.5),-48,11.5,70);box(el,18,.4,8,white,-48,19.3,70);rbox(el,24,9,15,2,blk,-48,8,20);
+const wire=(pts,c,r)=>{const t=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q))),40,r,8),M(c,0,.6));el.add(t)};
+wire([[-113,-15,84],[-139,-12,70],[-139,0,62],[-130,9,30],[-108,11,8]],0xd11a1a,2);wire([[-110,-15,84],[-136,-12,72],[-136,0,64],[-127,9,32],[-106,9,6]],0x15171b,2);
+wire([[-70,11,0],[-60,12,-20],[-52,12,-44]],0xe8c030,1.1);wire([[-48,14,70],[-58,16,40],[-72,14,10]],0x2a8a3a,1.1);
+/* ---------- drive: pockets, motors, wheels ---------- */
+const wheels=[],sides=[1,-1];
+sides.forEach(s=>{const pk=P([0,0,45*s]);
+ rbox(pk,60,54,3,2,petg,-118,0,s*120.5);rbox(pk,3,54,31,1.5,petg,-86.5,0,s*103.5);rbox(pk,3,54,31,1.5,petg,-146.5,0,s*103.5);
+ cyl(pk,21,15,alu2,-108,0,s*108.5,'z');cyl(pk,19,3.2,blk,-108,0,s*117.4,'z');cyl(pk,4,14,steel,-108,0,s*125,'z');
+ const w=P([0,0,95*s]);const wg=new T.Group();wg.position.set(-108,0,s*132);w.add(wg);
+ cyl(wg,40,14,rubber,0,0,0,'z',48);[7.5,-7.5].forEach(z=>{const t=mesh(new T.TorusGeometry(37,3,10,48),rubber);t.position.z=z;wg.add(t)});
+ const lug=new T.InstancedMesh(new T.BoxGeometry(5,2.2,17),rubber,28),d=new T.Object3D();for(let i=0;i<28;i++){const a=i/28*PI*2;d.position.set(40.4*Math.cos(a),40.4*Math.sin(a),0);d.rotation.set(0,0,a);d.updateMatrix();lug.setMatrixAt(i,d.matrix)}lug.castShadow=true;wg.add(lug);
+ cyl(wg,26,20,alu,0,0,0,'z',40);cyl(wg,23,2,blk,0,0,s*10.2,'z');for(let k=0;k<5;k++){const a=k*PI*2/5;cyl(wg,5.5,22,blk,15*Math.cos(a),15*Math.sin(a),0,'z',16)}cyl(wg,9,3,steel,0,0,s*11,'z',6);
+ wheels.push(wg)});
+/* ---------- labels ---------- */
+const labs=[["Стальная планка 0,4 кг · 280 мм",spin,[-92,6,-12]],["Outrunner KV 600–650 + ESC 80 А",wm,[HX,-20,26]],["Колёса Ø80 · 2×775/795 · 3 м/с",wheels[0],[0,40,0]],["LiPo 4S 4000 мА·ч · XT90",bat,[-113,-3,70]],["Алюминий 6061/Д16 · 2–2,5 мм",top,[-20,30,-100]],["Стальной клин 1–1,5 мм",wt,[100,35,0]],["Приёмник FS-iA6B · AFHDS 2A",el,[-48,19,70]]];
+const lbs=$('#lbs'),anch=labs.map(l=>{const o=new T.Object3D();o.position.set(...l[2]);if(l[1]===spin){spin.add(o);o.position.set(...l[2])}else l[1].add(o);const d=document.createElement('div');d.className='lb';d.innerHTML='<i></i><span>'+l[0]+'</span>';lbs.appendChild(d);return{o,d}});
+/* ---------- state & UI ---------- */
+const st={explode:0,exT:0,flip:0,flT:0,drive:false,labels:true,rpm:0,ang:0,a:0,rolled:0};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t;b.classList.toggle('on');const on=b.classList.contains('on');if(k==='explode')st.exT=on?1:0;if(k==='flip')st.flT=on?PI:0;if(k==='zone')zone.visible=on;if(k==='drive'){st.drive=on;if(!on){root.position.set(0,40,0);root.rotation.y=0}}if(k==='labels'){st.labels=on;lbs.style.display=on?'':'none'}});
+const rpm=$('#rpm');rpm.oninput=()=>{st.rpm=+rpm.value;$('#rpmv').textContent=st.rpm?st.rpm+' об/м':'0'};
+const V={iso:[470,250,430],top:[0,780,1],front:[760,70,0],side:[0,70,760]};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{goal=new T.Vector3(...V[b.dataset.v]);ctr.autoRotate=false});
+if(innerWidth<860){st.labels=false;lbs.style.display='none';document.querySelector('[data-t=labels]').classList.remove('on')}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<1?46:30;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(stage);size();
+/* ---------- loop ---------- */
+let last=performance.now();const v=new T.Vector3();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
+ st.explode+=(st.exT-st.explode)*Math.min(1,dt*5);st.flip+=(st.flT-st.flip)*Math.min(1,dt*4);
+ parts.forEach(p=>p.position.copy(p.userData.ex).multiplyScalar(st.explode));zone.position.set(HX,0,0);
+ flip.rotation.x=st.flip;
+ let rp=st.rpm;if(st.drive&&!rp){rp=6000;rpm.value=rp;st.rpm=rp;$('#rpmv').textContent=rp+' об/м'}
+ const sN=rp/8000;st.ang+=sN*dt*38;spin.rotation.y=st.ang;barM.opacity=1-.7*Math.pow(sN,.6);blur.material.opacity=.62*Math.pow(sN,.7);
+ if(st.drive){st.a+=dt*.42;const Rr=190;root.position.set(Rr*Math.cos(st.a),40,Rr*Math.sin(st.a));root.rotation.y=-st.a-PI/2;st.rolled-=dt*.42*Rr/40;wheels.forEach(w=>w.rotation.z=st.rolled)}
+ if(goal){cam.position.lerp(goal,.08);if(cam.position.distanceTo(goal)<3)goal=null}
+ ctr.update();R.render(scene,cam);
+ if(st.labels){const w=stage.clientWidth,h=stage.clientHeight;anch.forEach(a=>{a.o.getWorldPosition(v);v.project(cam);a.d.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px)`;a.d.style.display=v.z>1?'none':''})}}
+requestAnimationFrame(loop);
+addEventListener('message',e=>{const d=e.data||{};if(d.soma==='spin'){rpm.value=+rpm.value?0:7000;rpm.oninput()}else if(d.soma==='view'&&V[d.v]){goal=new T.Vector3(...V[d.v]);ctr.autoRotate=false}else if(d.soma){const b=document.querySelector('[data-t='+d.soma+']');if(b)b.click()}});
+</script></body></html>

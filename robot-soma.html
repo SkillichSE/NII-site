@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Soma - NII</title>
-<meta name="description" content="NII “I’m Answering, It’s About to Fly” - an engineering team.">
+<meta name="description" content="Soma — боевой робот 3 кг с горизонтальным спиннером, 3D-модель и характеристики.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NII">
 <meta property="og:title" content="Soma - NII">
-<meta property="og:description" content="NII “I’m Answering, It’s About to Fly” - an engineering team.">
+<meta property="og:description" content="Soma — боевой робот 3 кг с горизонтальным спиннером, 3D-модель и характеристики.">
 <meta property="og:image" content="https://iu2f0tisnnlzwr3w.public.blob.vercel-storage.com/img/logo-hero-latin.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://iu2f0tisnnlzwr3w.public.blob.vercel-storage.com/img/logo.png">
@@ -29,9 +29,15 @@
 </div>
 <section><div class="wrap cols">
 <div class="sticky"><h2 class="rv">Soma</h2></div>
-<div class="specs rv"><div><span><span data-i18n="status_label">Статус</span></span><span data-i18n="status_dev">В разработке</span></div><div><span><span data-i18n="weapon_label">Оружие</span></span><span>—</span></div><div><span><span data-i18n="platform_label">Платформа</span></span><span>—</span></div><div><span><span data-i18n="purpose_label">Назначение</span></span><span>—</span></div><div><span><span data-i18n="spent_label">Потрачено</span></span><span>—</span></div></div>
+<div class="specs rv"><div><span><span data-i18n="status_label">Статус</span></span><span data-i18n="status_dev">В разработке</span></div><div><span><span data-i18n="weapon_label"></span></span><span data-i18n="sm_weapon_v"></span></div><div><span><span data-i18n="platform_label"></span></span><span data-i18n="sm_platform_v"></span></div><div><span><span data-i18n="purpose_label"></span></span><span data-i18n="sm_purpose_v"></span></div><div><span><span data-i18n="sm_ctrl_label"></span></span><span data-i18n="sm_ctrl_v"></span></div><div><span><span data-i18n="sm_power_label"></span></span><span data-i18n="sm_power_v"></span></div><div><span><span data-i18n="spent_label"></span></span><span data-i18n="sm_spent_v"></span></div></div>
 </div></section>
 
+<section><div class="wrap">
+<h2 class="rv" data-i18n="sm_3d_h">3D-модель</h2>
+<div class="soma-3d rv"><iframe src="soma-model.html?emb=1" title="Soma 3D" loading="lazy" allow="fullscreen"></iframe></div>
+<div class="soma-btns" id="sb"><button class="btn" data-m="explode" data-i18n="sm_b_ex">Разнести</button><button class="btn" data-m="spin" data-i18n="sm_b_spin">Раскрутить планку</button><button class="btn" data-m="flip" data-i18n="sm_b_flip">Перевернуть</button><button class="btn" data-m="drive" data-i18n="sm_b_drive">Демо-заезд</button><button class="btn" data-v="top" data-i18n="sm_b_top">Сверху</button><a class="btn solid" href="soma-model.html" target="_blank" rel="noopener" data-i18n="sm_b_full">Полная версия</a></div>
+</div></section>
+<script>document.getElementById('sb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=document.querySelector('.soma-3d iframe').contentWindow;if(b.dataset.v)f.postMessage({soma:'view',v:b.dataset.v},'*');else{f.postMessage({soma:b.dataset.m},'*');if(b.dataset.m!=='spin')b.classList.toggle('on')}})</script>
 </main>
 <footer>
 <div class="row"><img src="https://iu2f0tisnnlzwr3w.public.blob.vercel-storage.com/img/logo.png" alt="НИИ" width="178" height="88" data-logo="mark"></div>
