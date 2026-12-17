@@ -71,20 +71,15 @@ function init(el) {
     ready = true; resize();
   }, undefined, (e) => console.error('soma.obj', e));
 
-  const bSpin = document.getElementById('sSpin'), bFlip = document.getElementById('sFlip');
-  let spinT = 0, flipT = 0, om = 0, fl = 0;
-  const tog = (b, f) => b && b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); f(on); });
-  tog(bSpin, (on) => { spinT = on ? 32 : 0; });
-  tog(bFlip, (on) => { flipT = on ? Math.PI : 0; });
+  let spinT = 32, om = 0;  // лезвие крутится всегда
 
   let vis = true;
   new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(el);
   const clock = new THREE.Clock();
   (function loop() {
     requestAnimationFrame(loop); const dt = Math.min(clock.getDelta(), 0.05); if (!vis) return;
-    om += (spinT - om) * Math.min(1, dt * 2.5); fl += (flipT - fl) * Math.min(1, dt * 4);
+    om += (spinT - om) * Math.min(1, dt * 2.5);
     if (spinG) { spinG.rotation.y += dt * om; disc.material.opacity = 0.16 * Math.min(1, om / 32); }
-    if (w) w.rotation.x = fl;
     ctl.update(); R.render(scene, cam);
   })();
 }
