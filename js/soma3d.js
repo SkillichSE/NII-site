@@ -47,7 +47,7 @@ function init(el) {
   }
   resize(); new ResizeObserver(resize).observe(el);
 
-  new OBJLoader().load('models/soma.obj?v=4', (obj) => {
+  new OBJLoader().load('models/soma.obj?v=5', (obj) => {
     const spins = [];
     obj.traverse((m) => { if (!m.isMesh) return; if (!m.geometry.attributes.normal) m.geometry.computeVertexNormals(); m.material = mat(m.material.name || 'mc6ccd5_m'); if (/^spin/.test(m.name)) spins.push(m); });
     // вращающаяся часть: планка + ступица вокруг оси мотора (x=12, y=40 в координатах модели, мм)
