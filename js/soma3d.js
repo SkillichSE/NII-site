@@ -40,7 +40,7 @@ function init(el) {
   function resize() {
     const cw = el.clientWidth, h = Math.round(el.clientHeight * 1.4); if (!cw || !h) return;
     R.setSize(cw, h, false); cam.aspect = cw / h; cam.updateProjectionMatrix();
-    const HA = 17 * Math.PI / 180, half = Math.min(HA, Math.atan(Math.tan(HA) * cam.aspect));
+    const HA = 15.5 * Math.PI / 180, half = Math.min(HA, Math.atan(Math.tan(HA) * cam.aspect));
     D = R0 / Math.sin(half);
     if (ready) dir.copy(cam.position).sub(ctl.target).normalize();
     ctl.target.set(0, 0, 0); cam.position.copy(dir).multiplyScalar(D);

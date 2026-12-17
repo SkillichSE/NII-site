@@ -183,7 +183,7 @@ void main(){
     if (!fitPts.length) return;
     vT.copy(cam.position).sub(ctl.target); const len = vT.length(); if (len < 1e-3) return; vT.divideScalar(len);
     cam.updateMatrixWorld(); vR.setFromMatrixColumn(cam.matrixWorld, 0); vU.setFromMatrixColumn(cam.matrixWorld, 1);
-    const tv = Math.tan(13 * Math.PI / 180), th = tv * cam.aspect; let need = 0;
+    const tv = Math.tan(14 * Math.PI / 180), th = tv * cam.aspect; let need = 0;
     for (const p of fitPts) {
       const q = p.clone().sub(ctl.target), d = q.dot(vT);
       need = Math.max(need, d + 1.06 * Math.max(Math.abs(q.dot(vR)) / th, Math.abs(q.dot(vU)) / tv));
