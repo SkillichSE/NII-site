@@ -26,6 +26,8 @@ p.textContent={ru:'Новостей пока нет',en:'No news yet',uk:'Нов
 box.appendChild(p);return;
 }
 var list=all?items:items.slice(0,1);
+var nbx=document.getElementById('newsbox'),lim=+nbx.getAttribute('data-limit');
+if(lim){var cur=location.pathname.split('/').pop();list=list.filter(function(x){return x.id!==cur}).slice(0,lim);var sec=nbx.closest('.post-more');if(sec)sec.hidden=!list.length}
 list.forEach(function(it,i){
 var a=document.createElement('article');
 a.className=it.image?'has-img':'no-img';

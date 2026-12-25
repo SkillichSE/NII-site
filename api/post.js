@@ -28,10 +28,12 @@ ${image ? `<meta property="og:image" content="${esc(new URL(image, origin).href)
 
   const d = item ? new Date(item.date) : null;
   const body = `<div id="post-body">
-<h1>${esc(title)}</h1>
-${image ? `<img class="nb-img" src="${esc(image)}" alt="${esc(title)}">` : ''}
-${item && item.text ? `<p class="nb-text">${esc(item.text)}</p>` : ''}
+<div class="post-head">
 ${d && !isNaN(d) ? `<time class="nb-date" datetime="${esc(item.date)}">${d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</time>` : ''}
+<h1>${esc(title)}</h1>
+</div>
+${image ? `<figure class="post-pic"><img class="post-bg" src="${esc(image)}" alt="" aria-hidden="true"><img class="post-img" src="${esc(image)}" alt="${esc(title)}"></figure>` : ''}
+${item && item.text ? `<p class="nb-text">${esc(item.text)}</p>` : ''}
 </div>`;
 
   const data = JSON.stringify(item ? { title: item.title, text: item.text, date: item.date, tr: item.tr } : null).replace(/</g, '\\u003c');
