@@ -34,6 +34,7 @@ ${d && !isNaN(d) ? `<time class="nb-date" datetime="${esc(item.date)}">${d.toLoc
 </div>
 ${image ? `<figure class="post-pic"><img class="post-bg" src="${esc(image)}" alt="" aria-hidden="true"><img class="post-img" src="${esc(image)}" alt="${esc(title)}"></figure>` : ''}
 ${item && item.text ? `<p class="nb-text">${esc(item.text)}</p>` : ''}
+<p class="post-actions"><button type="button" class="post-copy" id="post-copy" hidden>Скопировать ссылку</button></p>
 </div>`;
 
   const data = JSON.stringify(item ? { title: item.title, text: item.text, date: item.date, tr: item.tr } : null).replace(/</g, '\\u003c');

@@ -573,3 +573,19 @@ animation-name:vt-wipe;
 .post a:focus-visible,.post button:focus-visible{outline:2px solid var(--y);outline-offset:3px}
 .post-more{border-top:1px solid var(--line)}
 @media (max-width:640px){.post{padding:84px 14px 36px}.post-back{margin-bottom:24px}.post-head{padding-left:14px;margin-bottom:22px}.post-pic{margin:0 -14px 24px;border-width:1px 0}.post .nb-text{font-size:1rem}}
+/* desktop: photo left, title and text right, everything on one screen */
+@media (min-width:961px){
+.post{max-width:1360px;padding:92px 32px 56px}
+.post-back{margin-bottom:24px}
+#post-body:has(.post-pic){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:48px;align-items:start}
+#post-body:has(.post-pic) .post-pic{grid-column:1;grid-row:1/span 3;position:sticky;top:88px;margin:0}
+#post-body:has(.post-pic) .post-img{max-height:calc(100svh - 190px)}
+#post-body:has(.post-pic) .post-head{grid-column:2;grid-row:1;margin-bottom:24px}
+#post-body:has(.post-pic) .nb-text{grid-column:2;grid-row:2;margin:0}
+#post-body:has(.post-pic) .post-actions{grid-column:2;grid-row:3;margin:28px 0 0}
+#post-body:has(.post-pic) h1{font-size:clamp(1.4rem,2.1vw,2.1rem)}
+}
+/* "more news" lines up with the article above */
+.post-more .wrap{max-width:1360px;padding:0 32px}
+.post-more .nb-col:empty{display:none}
+@media (max-width:640px){.post-more .wrap{padding:0 10px}}
