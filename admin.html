@@ -110,6 +110,9 @@ function load(){api('/api/news').then(function(a){var l=$('list');l.textContent=
    if(n.image){$('prev').src=n.image;$('prev').style.display='block';$('rmimg').hidden=false}
    $('pub').textContent='Сохранить';$('cancel').hidden=false;say($('msg'),'Редактирование. Новая картинка заменит старую.');window.scrollTo({top:0,behavior:'smooth'})};
   d.appendChild(ed);
+  var ln=document.createElement('button');ln.textContent='Ссылка';
+  ln.onclick=function(){var u=location.origin+'/news/'+n.id;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){say($('msg'),'Ссылка скопирована: '+u,'ok')},function(){say($('msg'),u,'ok')})};
+  d.appendChild(ln);
   var x=document.createElement('button');x.textContent='Удалить';
   x.onclick=function(){if(!confirm('Удалить эту новость?'))return;api('/api/admin?action=del',{method:'POST',body:{id:n.id}}).then(load).catch(function(e){alert(e.message)})};
   d.appendChild(x);l.appendChild(d)})})}
