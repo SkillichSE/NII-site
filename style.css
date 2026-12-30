@@ -589,3 +589,18 @@ animation-name:vt-wipe;
 .post-more .wrap{max-width:1360px;padding:0 32px}
 .post-more .nb-col:empty{display:none}
 @media (max-width:640px){.post-more .wrap{padding:0 10px}}
+
+.rk-side .rk-p{margin:0 0 28px}
+.rk-files{border:1px solid var(--line);max-width:560px}
+.rk-files h3{margin:0;padding:14px 18px;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--y);border-bottom:1px solid var(--line)}
+.rk-files a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 18px;text-decoration:none;color:#fff}
+.rk-files a+a{border-top:1px solid var(--line)}
+.rk-files b{font-weight:600;overflow-wrap:anywhere}
+.rk-files span{grid-column:1;font-size:.85rem;color:var(--mute)}
+.rk-files i{grid-column:2;grid-row:1/span 2;align-self:center;font-style:normal;font-size:.8rem;color:var(--mute);white-space:nowrap}
+@media (hover:hover){.rk-files a:hover{background:#ffd11112}.rk-files a:hover b{color:var(--y)}}
+.rk-files a:focus-visible{outline:2px solid var(--y);outline-offset:-2px}
+@media (min-width:641px){.news-sec .wrap{max-width:1440px;padding:0 20px}
+.page:has(.hw-sec){padding-left:max(20px,calc(50% - 700px));padding-right:max(20px,calc(50% - 700px))}
+.page .rgrid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}}
+.rk-side h2{margin-bottom:22px}
